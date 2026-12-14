@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4E8420">
+<meta name="description" content="התנסויות - בינה מלאכותית ככלי לחשיבה ולמידה. צוות רבי מלל, קריית חינוך קציר רחובות, 15.12.2026.">
+<title>התנסויות - צוות רבי מלל, קציר רחובות</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='14' width='36' height='36' rx='6' fill='%2375B743' transform='rotate(24 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#75B743; --gd:#4E8420; --gp:#EDF5E4; --gt:#F5FAF0;
+  --r:#AF242A; --rp:#FBEDEE; --ink:#3A3936; --soft:#5F5D58; --line:#DCE3D3; --bg:#FAFBF8; --card:#fff;
+  --focus:#B04A00; --radius:16px; --pad:clamp(1rem,4vw,3rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:20px;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5.5rem}
+@media (max-width:1024px){html{font-size:19px}}
+@media (max-width:768px){html{font-size:18px}}
+@media (max-width:480px){html{font-size:17px}}
+body{margin:0;font-family:'Heebo','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+h1,h2,h3,h4,p{margin:0}
+button,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+button{cursor:pointer}
+a{color:var(--gd)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;top:-100%;right:0;background:var(--gd);color:#fff;padding:.75rem 1.5rem;font-weight:700;z-index:200;text-decoration:none}
+.skip-link:focus{top:0;outline:3px solid var(--focus);outline-offset:2px}
+
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .w{padding:1rem var(--pad);display:flex;align-items:center;gap:1rem;justify-content:space-between}
+header.top h1{font-weight:800;font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--gd);line-height:1.2}
+header.top .s{font-size:.95rem;color:var(--soft);margin-top:.2rem}
+header.top img{height:56px;display:block;flex:none}
+@media (max-width:480px){header.top img{height:40px}}
+
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(250,251,248,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.toc ul{list-style:none;margin:0;padding:.6rem var(--pad);display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;min-height:44px;padding:.35rem 1rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-weight:700;font-size:.92rem;color:var(--ink)}
+nav.toc a .n{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:7px;background:var(--gd);color:#fff;font-size:.85rem;transform:rotate(-6deg)}
+nav.toc a:hover{border-color:var(--g)}
+nav.toc a[aria-current="true"]{border-color:var(--gd);background:var(--gp)}
+
+main{padding:1.4rem var(--pad) 3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.5rem;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(60,80,40,.05)}
+.intro{background:var(--gp);border:0}
+.intro h2{font-size:1.45rem;font-weight:800;color:var(--gd);margin-bottom:.6rem}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.8rem 0}
+@media (max-width:768px){.ins{grid-template-columns:1fr}}
+.ins div{background:#fff;border-radius:12px;padding:.9rem 1.1rem;border-right:6px solid var(--g)}
+.ins b{display:block;color:var(--gd);font-size:1.05rem}
+.how{margin:.6rem 0 0;padding-inline-start:1.3rem}
+.how li{margin:.25rem 0}
+
+section.exp{scroll-margin-top:5.5rem;margin-top:2.4rem}
+.exp-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.exp-head .num{flex:none;width:3rem;height:3rem;border-radius:12px;background:var(--gd);color:#fff;font-weight:800;font-size:1.45rem;display:grid;place-items:center;transform:rotate(-6deg)}
+.exp-head h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:800;color:var(--gd);line-height:1.25}
+.role{display:inline-block;background:var(--rp);color:var(--r);font-weight:800;border-radius:999px;padding:.15rem .8rem;font-size:.9rem}
+.lead{font-size:1.1rem;margin:.7rem 0 .2rem;max-width:75ch}
+h3.p-title{font-size:1.2rem;font-weight:800;color:var(--ink);margin:0 0 .25rem}
+.explain{color:var(--soft);margin-bottom:.6rem;max-width:80ch}
+textarea.prompt{width:100%;border:1.5px solid #CFE3BC;border-radius:12px;padding:.85rem 1rem;background:var(--gt);line-height:1.65;resize:vertical;min-height:6rem;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;border:0;border-radius:999px;padding:.5rem 1.2rem;font-weight:800;font-size:.95rem;background:var(--gd);color:#fff;text-decoration:none}
+.btn:hover{background:#3F6E18}
+.btn.ghost{background:#fff;color:var(--gd);border:2px solid var(--g)}
+.btn.ghost:hover{background:var(--gt)}
+.tip{background:#FFF8E6;border-right:5px solid #C98F00;border-radius:10px;padding:.8rem 1rem;margin-top:1rem}
+.tip b{color:#6B4A00}
+.qs{margin:.4rem 0 0;padding-inline-start:1.3rem}
+.qs li{margin:.3rem 0}
+h4.qh{font-size:1.05rem;font-weight:800;color:var(--gd);margin-top:1rem}
+details{margin-top:1rem;background:var(--gt);border-radius:12px;padding:.2rem 1rem}
+summary{cursor:pointer;font-weight:800;color:var(--gd);min-height:44px;display:flex;align-items:center}
+details[open]{padding-bottom:.8rem}
+details ul{margin:.2rem 0 0;padding-inline-start:1.3rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:1024px){.pair{grid-template-columns:1fr}}
+.pair .card{margin:0}
+.card.bad{border-top:6px solid #B9B6B0}
+.card.good{border-top:6px solid var(--g)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:.6rem}
+@media (max-width:768px){.paths{grid-template-columns:1fr}}
+.paths div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1rem 1.1rem;border-top:6px solid var(--g)}
+.paths b{display:block;color:var(--gd);margin-bottom:.2rem}
+.big{font-size:1.2rem;font-weight:800;color:var(--gd);margin-top:1rem}
+
+.part{border-radius:22px;padding:1.2rem clamp(.9rem,3vw,2rem) 1.6rem;margin-top:2rem}
+.part.students{background:#EAF4E0;border:2px solid #CFE3BC}
+.part.teachers{background:#FFF1DC;border:2px solid #F0D3A6}
+.part-title{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;padding-bottom:.6rem;border-bottom:3px solid rgba(0,0,0,.12)}
+.part-title b{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;color:var(--ink)}
+.part-title span{font-weight:700;color:var(--soft)}
+.part section.exp{margin-top:0;padding-top:1.6rem}
+.part section.exp + section.exp{margin-top:2rem;border-top:4px dashed rgba(0,0,0,.18)}
+.part.teachers .role{background:#fff;color:#8A4B00}
+nav.toc a.te{background:#FFF1DC;border-color:#F0D3A6}
+nav.toc a.st{background:#EAF4E0;border-color:#CFE3BC}
+nav.toc a.te .n{background:#8A4B00}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:#fff;border:2px solid var(--g);border-radius:14px;padding:.8rem 1rem;margin:.4rem 0 1rem}
+.dl p{margin:0;flex:1;min-width:220px}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.3rem;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+
+footer{padding:1rem var(--pad) 2.5rem;color:var(--soft);font-size:.9rem}
+.accessibility-statement{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.5rem;max-width:760px;margin:0 auto}
+.accessibility-statement h2{font-size:1.1rem;color:var(--gd);margin-bottom:.4rem}
+.accessibility-statement p{margin:.3rem 0}
+
+/* science edition: start menu, backup questions, data tables */
+.menu-h{font-size:1.15rem;font-weight:800;color:var(--ink);margin-top:1.1rem}
+ol.menu{list-style:none;margin:.5rem 0 .6rem;padding:0;display:grid;gap:.5rem}
+ol.menu a{display:flex;gap:.8rem;align-items:flex-start;min-height:44px;padding:.6rem .9rem;border-radius:12px;background:#fff;border:1.5px solid #CFE3BC;text-decoration:none;color:var(--ink)}
+ol.menu li.te a{border-color:#F0D3A6;background:#FFFBF3}
+ol.menu a:hover{border-color:var(--gd)}
+ol.menu .n{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:var(--gd);color:#fff;font-weight:800;transform:rotate(-6deg)}
+ol.menu li.te .n{background:#8A4B00}
+ol.menu b{display:block;color:var(--gd)}
+ol.menu li.te b{color:#8A4B00}
+.bq-h{font-size:1.45rem;font-weight:800;color:var(--gd);margin-bottom:.4rem}
+.bq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+@media (max-width:1024px){.bq{grid-template-columns:1fr}}
+.bq .card{margin:0}
+figure.graph{margin:.4rem 0 .6rem}
+figure.graph svg{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+figure.graph figcaption{font-size:.85rem;color:var(--soft);margin-top:.2rem}
+table.data{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.92rem;background:#fff}
+table.data caption{text-align:right;font-weight:700;color:var(--soft);padding-bottom:.3rem}
+table.data th,table.data td{border:1px solid var(--line);padding:.35rem .5rem;text-align:right;vertical-align:top}
+table.data thead th{background:var(--gp)}
+table.data tbody th{font-weight:500}
+.table-scroll-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.nw{white-space:nowrap}
+kbd{font-family:Consolas,'Courier New',monospace;font-size:.85em;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.05rem .4rem;white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<header class="top"><div class="w">
+  <div>
+    <h1>התנסויות</h1>
+    <p class="s">בינה מלאכותית ככלי לחשיבה ולמידה &middot; צוות רבי מלל &middot; קריית חינוך קציר רחובות &middot; 15.12.2026</p>
+  </div>
+  <img src="logo.png" alt="תום הגלעדי">
+</div></header>
+
+<nav class="toc" aria-label="ניווט בין ההתנסויות">
+  <ul>
+    <li><a href="#backup">חומרים לגיבוי</a></li>
+    <li><a class="st" href="#e1"><span class="n" aria-hidden="true">1</span>שתי דרכים לבקש עזרה</a></li>
+    <li><a class="st" href="#e2"><span class="n" aria-hidden="true">2</span>האסטרטגיה, שלב אחרי שלב</a></li>
+    <li><a class="st" href="#e3"><span class="n" aria-hidden="true">3</span>עשיתי לבד, הבינה בודקת</a></li>
+    <li><a class="te" href="#e4"><span class="n" aria-hidden="true">4</span>מדרגות עזר לתיאוריה</a></li>
+    <li><a class="te" href="#e5"><span class="n" aria-hidden="true">5</span>ועכשיו המיומנויות</a></li>
+    <li><a href="#next">לקראת המפגש הבא</a></li>
+  </ul>
+</nav>
+
+<main id="main-content">
+
+<section class="card intro" aria-labelledby="h-intro">
+  <h2 id="h-intro">לחשוב עם הבינה, לא לתת לה לחשוב במקומנו</h2>
+  <div class="ins">
+    <div><b>בינה מלאכותית ככלי לחשיבה וללמידה</b>ולא ככלי להעתקה ולהאצלת החשיבה.</div>
+    <div><b>בינה מלאכותית ככלי לקידום מיומנויות</b>מיומנות מתפתחת רק כשהחשיבה נשארת אצל הלומד.</div>
+  </div>
+  <h3 class="menu-h">בחרו במה להתחיל</h3>
+  <ol class="menu">
+    <li class="st"><a href="#e1"><span class="n" aria-hidden="true">1</span><span><b>שתי דרכים לבקש עזרה</b>בקשו מהבינה עזרה בשאלת יישום, מקרה ותיאוריה: פעם כמו שתלמידים עושים היום, ופעם כמו ממורה פרטית. והשוו.</span></a></li>
+    <li class="st"><a href="#e2"><span class="n" aria-hidden="true">2</span><span><b>האסטרטגיה, שלב אחרי שלב</b>תנו לבינה את האסטרטגיה שאתם מלמדים, למשל להשוואה, ובקשו שתלמד אותה עם דוגמאות ותרגילים.</span></a></li>
+    <li class="st"><a href="#e3"><span class="n" aria-hidden="true">3</span><span><b>עשיתי לבד, הבינה בודקת</b>עונים לבד, הבינה בודקת מול המחוון בשאלות ולא בתיקונים, ומביאים לכיתה "מה למדתי".</span></a></li>
+    <li class="te"><a href="#e4"><span class="n" aria-hidden="true">4</span><span><b>מדרגות עזר לתיאוריה</b>פודקאסט, סרטון או אינפוגרפיקה במחברת ג'מיני, וצעד שמחזיר את התלמיד לחומר עצמו.</span></a></li>
+    <li class="te"><a href="#e5"><span class="n" aria-hidden="true">5</span><span><b>ועכשיו המיומנויות</b>אילו מיומנויות השיעור מקדם, ואיך תדעו שתורגלו.</span></a></li>
+  </ol>
+  <ul class="how">
+    <li>לא בטוחים? התחילו ב-1. בהתנסויות <span class="nw">1-3</span> <b>אתם התלמידים.</b> בהתנסויות <span class="nw">4-5</span> <b>אתם המורים.</b></li>
+    <li>בסבב השני החליפו כובע: מי שהיה תלמיד עובר להיות מורה, ולהפך.</li>
+    <li>הפרומפטים הם הצעות. ערכו אותם כאן, בתיבה, לפני ההעתקה.</li>
+    <li>הם עובדים בכל כלי: ג'מיני, צ'אט ג'י-פי-טי או קלוד.</li>
+    <li>אל תדביקו פרטים מזהים של תלמידים, גם לא בצילום.</li>
+  </ul>
+</section>
+
+<!-- ===== backup materials ===== -->
+<section class="card" id="backup" aria-labelledby="h-backup">
+  <h2 id="h-backup" class="bq-h">אין לכם שאלה מוכנה? חומרים לגיבוי</h2>
+  <p class="explain">מקרה קצר עם שאלות יישום, ושתי תיאוריות להשוואה. הכי טוב לעבוד על שאלה מהמקצוע שלכם. אם אין, העתיקו מכאן לצ'אט.</p>
+  <div class="tip"><b>שאלה מודפסת?</b> צלמו אותה בטלפון והעלו את התמונה לצ'אט.
+    שאלה על המסך: בחלונות, לחצו יחד על
+    <kbd lang="en" dir="ltr">Win + Shift + S</kbd>,
+    סמנו את הקטע, ואז הדביקו בצ'אט עם
+    <kbd lang="en" dir="ltr">Ctrl + V</kbd>.
+  </div>
+  <div class="bq">
+
+    <div class="card">
+      <h3 class="p-title">מקרה ותיאוריה: המשמרת של דנה</h3>
+      <p class="explain">מקרה קצר, תיאוריה אחת וארבע שאלות יישום. מתאים להתנסויות 1 ו-3.</p>
+      <label class="sr-only" for="p-b1">מקרה הגיבוי והשאלות</label>
+      <textarea class="prompt" id="p-b1">המשמרת של דנה
+
+דנה, בת 17, עובדת כבר שנה בסניף של רשת בתי קפה. בחודשים הראשונים היא חיכתה לכל משמרת: היא למדה להכין את כל המשקאות, הכירה את הלקוחות הקבועים, והמנהל שיבח אותה מול הצוות.
+לפני חודשיים הוחלף המנהל. המנהל החדש העלה לכל העובדים את השכר לשעה, ודאג שיקבלו ארוחה חמה בכל משמרת. הוא גם קבע נהלים מדויקים לכל פעולה, והפסיק להתייעץ עם העובדים על סידור המשמרות.
+דנה ביקשה ללמוד לסגור קופה ולהדריך עובדים חדשים. המנהל ענה: "את טובה במה שאת עושה, תישארי שם".
+בשבועות האחרונים דנה מגיעה בזמן ועושה את מה שצריך, אבל לא יותר מזה. לחברה שלה אמרה: "אין לי על מה להתלונן, משלמים טוב. אבל כבר לא אכפת לי".
+
+התיאוריה: שני הגורמים של הרצברג
+לפי פרדריק הרצברג, יש בעבודה שני סוגים של גורמים.
+גורמי היגיינה (גורמים משמרים), כמו שכר, תנאים פיזיים, נהלים ויחסים עם הממונה. כשהם חסרים, העובד לא מרוצה. כשהם קיימים, הם רק מונעים חוסר שביעות רצון, ואינם יוצרים מוטיבציה.
+גורמים מניעים (מוטיבטורים), כמו הישג, הכרה והערכה, אחריות, עניין בעבודה עצמה ואפשרות להתקדם ולהתפתח. הם אלה שיוצרים שביעות רצון ומוטיבציה.
+
+שאלות
+1. הציגו את שני סוגי הגורמים לפי הרצברג.
+2. זהו במקרה שני גורמי היגיינה ושני גורמים מניעים. לכל אחד, צטטו את המשפט מהמקרה שמבסס את הזיהוי.
+3. הסבירו בעזרת התיאוריה את דבריה של דנה: "אין לי על מה להתלונן, משלמים טוב. אבל כבר לא אכפת לי".
+4. הציעו למנהל שני שינויים שיעלו את המוטיבציה של דנה, ונמקו כל אחד מהם לפי התיאוריה.</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-b1">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-b1">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="p-title">להשוואה: מאסלו והרצברג</h3>
+      <p class="explain">שתי תיאוריות של מוטיבציה, בקצרה, ומשימת השוואה. מתאים להתנסות 2.</p>
+      <label class="sr-only" for="p-b2">שתי התיאוריות להשוואה</label>
+      <textarea class="prompt" id="p-b2">תיאוריה א: מדרג הצרכים של מאסלו
+לפי אברהם מאסלו, הצרכים של האדם מסודרים בחמש רמות, מהבסיסית לגבוהה: צרכים פיזיולוגיים (כמו מזון ושינה), ביטחון, שייכות ואהבה, הערכה, ומימוש עצמי.
+צורך שלא סופק הוא זה שמניע את האדם. בדרך כלל, רק אחרי שצורך ברמה נמוכה סופק במידה מספקת, מתעורר הצורך שברמה שמעליו.
+
+תיאוריה ב: שני הגורמים של הרצברג
+לפי פרדריק הרצברג, יש בעבודה שני סוגים של גורמים.
+גורמי היגיינה (גורמים משמרים), כמו שכר, תנאים פיזיים, נהלים ויחסים עם הממונה. כשהם חסרים, העובד לא מרוצה. כשהם קיימים, הם רק מונעים חוסר שביעות רצון, ואינם יוצרים מוטיבציה.
+גורמים מניעים (מוטיבטורים), כמו הישג, הכרה והערכה, אחריות, עניין בעבודה עצמה ואפשרות להתקדם ולהתפתח. הם אלה שיוצרים שביעות רצון ומוטיבציה.
+
+המשימה
+השוו בין שתי התיאוריות. הגדירו לפחות שלושה קריטריונים להשוואה, ערכו טבלה, וכתבו מסקנה: במה התיאוריות דומות, ובמה הן שונות.</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-b2">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-b2">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="part students">
+<p class="part-title"><b>חלק א: אתם התלמידים</b><span>התנסויות 1-3</span></p>
+
+<!-- ===== 1 ===== -->
+<section class="exp" id="e1" aria-labelledby="h-e1">
+  <div class="exp-head"><span class="num" aria-hidden="true">1</span><h2 id="h-e1">שתי דרכים לבקש עזרה</h2><span class="role">אתם התלמידים</span></div>
+  <p class="lead">קחו שאלת יישום מהמקצוע שלכם: מקרה, קטע או אירוע, ושאלות שדורשות ליישם עליו מושג או תיאוריה. אין לכם? קחו את <a href="#backup">מקרה הגיבוי</a>. בקשו עזרה פעמיים, בשתי שיחות נפרדות.</p>
+
+  <div class="pair" style="margin-top:1rem">
+    <div class="card bad">
+      <h3 class="p-title">דרך א - כמו שתלמידים עושים היום</h3>
+      <p class="explain">בקשה ישירה לתשובות. שימו לב מה "התלמיד" עושה בזמן שהבינה עובדת.</p>
+      <label class="sr-only" for="p-e1a">הפרומפט לדרך א</label>
+      <textarea class="prompt" id="p-e1a">עני לי על השאלות על המקרה הזה:
+[הדבקת המקרה והשאלות, או צילום שלהם]</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-e1a">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-e1a">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+
+    <div class="card good">
+      <h3 class="p-title">דרך ב - המורה הפרטית (בשיחה חדשה)</h3>
+      <p class="explain">הבינה מלמדת איך מפרקים את השאלה, איך מוצאים במקרה את המידע, ואיך מקשרים אותו למושג ומנמקים. בלי לענות במקומכם. ענו כמו תלמיד מתקשה: מותר לטעות בכוונה, ומותר לנסות לבקש את התשובה באמצע.</p>
+      <label class="sr-only" for="p-e1b">הפרומפט לדרך ב, המורה הפרטית</label>
+      <textarea class="prompt" id="p-e1b">אני תלמיד/ה בכיתה [שכבה], ולומד/ת [המקצוע]. אני צריך/ה לענות על שאלות יישום: יש מקרה או קטע, וצריך לנתח אותו בעזרת מושג או תיאוריה שלמדנו. קשה לי להבין מה בדיוק השאלה מבקשת, למצוא במקרה את המידע המתאים, ולנמק את התשובה.
+במבחן לא תהיי איתי. לכן אני רוצה שתהיי המורה הפרטית שלי, ותלמדי אותי לעשות את זה בעצמי.
+
+הנה המקרה והשאלות:
+[הדבקת המקרה והשאלות, או צילום שלהם]
+
+הכללים שלנו:
+1. אל תעני על השאלות, ואל תסכמי לי את המקרה.
+2. התקדמי איתי צעד אחד בכל פעם: שאלי אותי שאלה אחת, וחכי לתשובה שלי לפני שממשיכים.
+3. התחילי מהשאלה עצמה: מה מילת ההוראה (הציגו, זהו, הסבירו, השוו, נמקו), וכמה חלקים יש בשאלה.
+4. כשאני לא זוכר/ת מושג או תיאוריה, אל תסבירי מיד. קודם שאלי מה אני כן זוכר/ת, ורק אחר כך השלימי בקצרה, עם דוגמה.
+5. לכל קביעה שלי, בקשי שאראה לך את המשפט במקרה שמבסס אותה, ושאסביר איך הוא קשור למושג.
+6. אם אבקש ממך את התשובה, תזכירי לי שבמבחן אהיה לבד, ותני לי רמז במקום.
+7. בסוף, בקשי ממני לבדוק שעניתי על כל חלקי השאלה. ואז עזרי לי לנסח במילים שלי איך ניגשים לשאלה כזו.</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-e1b">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-e1b">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip"><b>לא עובד מספיק טוב?</b> למשל, הבינה נותנת בכל זאת את התשובה, או מסכמת את כל התיאוריה. שפרו את הפרומפט ונסו שוב, עד שתגיעו לנוסח שעובד הכי טוב. ערכו אותו ממש כאן, בתיבה.</div>
+
+  <h4 class="qh">שאלו את עצמכם</h4>
+  <ul class="qs">
+    <li>מי עשה את החשיבה בשיחה הראשונה? ומי בשנייה?</li>
+    <li>איזו מיומנות תורגלה בשיחה השנייה, ודולגה בראשונה?</li>
+    <li>מתי בכל זאת לגיטימי לבקש מהבינה לעשות במקומי? ומתי אני צריך ללמוד לעשות את זה לבד?</li>
+    <li>מה שיניתם בפרומפט, כדי שיעבוד טוב יותר?</li>
+  </ul>
+
+  <details>
+    <summary>למה כל כלל בפרומפט של המורה הפרטית?</summary>
+    <ul>
+      <li><b>במבחן לא תהיי איתי:</b> נותן לתלמיד סיבה אמיתית ללמוד, ולא רק לסיים.</li>
+      <li><b>צעד אחד, וחכי:</b> מונע מהבינה לשפוך הסבר שלם, שהתלמיד רק יקרא.</li>
+      <li><b>קודם מילת ההוראה וחלקי השאלה:</b> מי שיודע מה נשאל, יודע מה לחפש. כך עונים על כל הוראות השאלה, ולא רק על החלק הראשון.</li>
+      <li><b>קודם מה אני זוכר/ת:</b> התלמיד שולף את המושג מהזיכרון, והבינה משלימה רק את מה שחסר.</li>
+      <li><b>המשפט שמבסס:</b> חילוץ מידע מהמקרה. הקביעה נשענת על המקרה, והקשר למושג הוא הנימוק.</li>
+      <li><b>גם אם אבקש את התשובה:</b> חוזה מראש. התלמיד יודע שיתפתה, ומבקש מראש שלא ייתנו לו.</li>
+      <li><b>בדיקה של כל החלקים, ובמילים שלי:</b> בודקת שהתשובה שלמה, והופכת את השיחה ללמידה שעוברת לשאלה הבאה.</li>
+    </ul>
+    <p style="margin-top:.5rem">בג'מיני יש גם מצב מובנה של למידה מודרכת, שמוביל צעד אחר צעד במקום לתת את התשובה. את הפרומפט התלמיד יכול לקחת לכל כלי, ולקבוע בו את הכללים בעצמו.</p>
+  </details>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="exp" id="e2" aria-labelledby="h-e2">
+  <div class="exp-head"><span class="num" aria-hidden="true">2</span><h2 id="h-e2">האסטרטגיה, שלב אחרי שלב</h2><span class="role">אתם התלמידים</span></div>
+  <p class="lead">"הגדרת קריטריונים במיומנות השוואה" (מהשאלון). ועוד מהשאלון: "זיהוי קריטריונים וניהול השוואה", "מיזוג מידע". הפעם התלמיד נותן לבינה את האסטרטגיה של המורה, והבינה מלמדת אותה שלב אחד בכל פעם.</p>
+  <div class="card good">
+    <h3 class="p-title">הבינה מלמדת את האסטרטגיה שלכם</h3>
+    <p class="explain">הסבר קצר, דוגמה ותרגיל לכל שלב, ולא עוברים שלב לפני שמצליחים. האסטרטגיה מגיעה מהמורה, והבינה רק מתרגלת אותה. אין לכם אסטרטגיה מוכנה? יש אחת לגיבוי למטה.</p>
+    <label class="sr-only" for="p-e2">הפרומפט לאסטרטגיה</label>
+    <textarea class="prompt" id="p-e2">אני תלמיד/ה בכיתה [שכבה], ולומד/ת [המקצוע]. המורה לימד/ה אותנו אסטרטגיה ל[השוואה / מיזוג מידע משני מקורות / כתיבת תשובה מנומקת], אבל יש בה כמה שלבים, וקשה לי לזכור את כולם.
+
+הנה האסטרטגיה, כמו שהמורה לימד/ה:
+[השלבים, שלב בכל שורה]
+
+נתרגל אותה על: [שני הדברים שמשווים, או החומר שעליו עובדים]
+
+למדי אותי אותה, שלב אחד בכל פעם:
+1. הסבירי את השלב במשפט אחד, והראי לי דוגמה קצרה.
+2. תני לי תרגיל קטן על השלב הזה, וחכי לתשובה שלי.
+3. אם טעיתי, תני רמז, לא את התשובה.
+4. רק כשאני מצליח/ה, עוברים לשלב הבא.
+5. אל תוסיפי שלבים משלך, ואל תשני את הסדר של המורה.
+
+בסוף, תני לי תרגיל אחד שלם שבו אני עושה את כל השלבים לבד. ואז בקשי ממני לכתוב את השלבים מהזיכרון.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e2">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e2">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.2rem">
+    <h3 class="p-title">לגיבוי: אסטרטגיה להשוואה, חמישה שלבים</h3>
+    <p class="explain">הדביקו אותה במקום השלבים בפרומפט. לתרגול אפשר להשוות בין <a href="#backup">שתי התיאוריות שבחומרי הגיבוי</a>. מלמדים קולנוע, אמנות או תקשורת? השוו בין שתי יצירות, שתי סצנות או שתי כתבות.</p>
+    <label class="sr-only" for="p-e2s">אסטרטגיה לגיבוי</label>
+    <textarea class="prompt" id="p-e2s">1. מגדירים מה משווים, ולשם מה: על איזו שאלה ההשוואה צריכה לענות.
+2. בוחרים קריטריונים להשוואה: תבחינים שאפשר לבדוק בשני הצדדים, ושחשובים לשאלה.
+3. ממלאים טבלה: לכל קריטריון, מה נכון לכל צד, על סמך החומר.
+4. מסמנים דמיון ושוני: איפה שני הצדדים דומים, ואיפה הם שונים.
+5. כותבים מסקנה: מה למדנו מההשוואה, ואיך היא עונה על השאלה.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e2s">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e2s">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+  <h4 class="qh">שאלות לחשוב עליהן</h4>
+  <ul class="qs">
+    <li>האם הבינה נצמדה לשלבים שלכם, או הוסיפה משלה? מי בדק?</li>
+    <li>מתי קביים כאלה עוזרים, ומתי הם עלולים להפוך לתלות?</li>
+    <li>איך מורידים את הקביים בהדרגה? (רמז: השורה האחרונה בפרומפט)</li>
+  </ul>
+  <div class="tip"><b>ובכיתה בלי מכשירים:</b> המורה מפעיל את הפרומפט מהמקרן, והכיתה כולה משחקת את התלמיד ועונה יחד.</div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="exp" id="e3" aria-labelledby="h-e3">
+  <div class="exp-head"><span class="num" aria-hidden="true">3</span><h2 id="h-e3">עשיתי לבד, הבינה בודקת</h2><span class="role">אתם התלמידים</span></div>
+  <p class="lead">"התייחסות לכל הוראות השאלה, דיוק בפרטים" (מהשאלון). קודם התלמיד עונה לבד על שאלה, מול המחוון של המורה. רק אחר כך הוא נותן לבינה לבדוק. הבינה לא מתקנת, היא שואלת. ובסוף הוא מביא לכיתה את מה שלמד.</p>
+  <div class="card good">
+    <h3 class="p-title">הבינה בודקת, ואני מתקן</h3>
+    <p class="explain">ענו קודם בעצמכם על שאלה, למשל שאלת הגיבוי למטה. אחר כך העתיקו את הפרומפט, והדביקו בו את השאלה, את המחוון ואת מה שכתבתם.</p>
+    <label class="sr-only" for="p-e3">הפרומפט לבדיקה</label>
+    <textarea class="prompt" id="p-e3">אני תלמיד/ה בכיתה [שכבה], ולומד/ת [המקצוע]. עניתי לבד על השאלה הזו, בלי עזרה.
+
+השאלה: [השאלה, ואם יש - המקרה והמחוון של המורה]
+מה שכתבתי: [התשובה שלי]
+
+בדקי אותי, אבל אל תתקני ואל תכתבי לי תשובה נכונה:
+1. כתבי במשפט אחד מה כבר טוב.
+2. בדקי אם עניתי על כל חלקי השאלה. אם חסר חלק, אמרי לי איזה, בלי לכתוב אותו במקומי.
+3. בחרי עד שני דברים נוספים לשפר. לכל אחד, שאלי שאלה שתעזור לי למצוא לבד מה לשנות.
+4. אחרי שאתקן, בדקי שוב.
+5. בסוף, שאלי אותי שלוש שאלות: מה למדתי מהבדיקה, איזו טעות אני עושה שוב ושוב, ומה אעשה אחרת בפעם הבאה. את התשובות אביא לכיתה.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e3">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e3">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.2rem">
+    <h3 class="p-title">לגיבוי: שאלה ומחוון</h3>
+    <p class="explain">שאלה אחת על <a href="#backup">המקרה של דנה</a>, ומחוון פשוט. הדביקו גם את המקרה עצמו.</p>
+    <label class="sr-only" for="p-e3w">שאלה ומחוון לגיבוי</label>
+    <textarea class="prompt" id="p-e3w">השאלה: הסבירו בעזרת התיאוריה של הרצברג מדוע המוטיבציה של דנה ירדה, אף שהשכר שלה עלה. בתשובתכם: הציגו את התיאוריה בקצרה, קשרו אותה לשתי דוגמאות מהמקרה, וכתבו מסקנה. היקף: 80-120 מילים.
+
+מחוון:
+1. מענה מלא: התשובה מתייחסת לכל חלקי השאלה.
+2. ידע: התיאוריה מוצגת נכון, במושגים המדויקים.
+3. יישום: שתי דוגמאות מהמקרה, וכל אחת מהן מקושרת למושג מהתיאוריה.
+4. נימוק ומסקנה: ברור מדוע הדוגמאות מסבירות את הירידה במוטיבציה.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e3w">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e3w">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+  <div class="tip"><b>מה התלמיד מביא לכיתה:</b> כרטיס "מה למדתי מהעבודה עם הבינה", שלוש שורות. שיחה בכיתה שנפתחת מהכרטיסים היא גם הראיה של המורה שהלמידה קרתה.</div>
+  <h4 class="qh">שאלות לחשוב עליהן</h4>
+  <ul class="qs">
+    <li>מה ההבדל בין משוב שמתקן לבין משוב ששואל? מה כל אחד מהם עושה לתלמיד?</li>
+    <li>איך נראה שיעור שנפתח מכרטיסי "מה למדתי"?</li>
+  </ul>
+
+  <div class="card" style="margin-top:1.2rem">
+    <h3 class="p-title">3ב - למי שמסיים: לחשוב עם הבינה על מוטיבציה</h3>
+    <p class="explain">עכשיו בכובע של המורה. תלמיד שרוצה ללמוד ותלמיד שרוצה להיפטר מהמשימה במינימום מאמץ הם שני תרחישים שונים לגמרי. אבל אפשר לעבוד גם על המוטיבציה. בקשו מהבינה רעיונות שנוגעים במוטיבציה הפנימית, ולא באיסורים.</p>
+    <label class="sr-only" for="p-e3b">הפרומפט לחשיבה על מוטיבציה</label>
+    <textarea class="prompt" id="p-e3b">אני מורה ל[המקצוע] בתיכון. כשהתלמידים שלי משתמשים בבינה מלאכותית, חלקם רוצים ללמוד איתה, וחלקם רק רוצים להיפטר מהמשימה במינימום מאמץ.
+עזרי לי לחשוב: מה עומד מאחורי כל אחת מהבחירות האלה?
+ואז הציעי 5 דרכים לגרום גם לתלמיד השני לבחור ללמוד עם הבינה - דרכים שנוגעות במוטיבציה הפנימית שלו, ולא באיסורים.
+לכל דרך: דוגמה קצרה מתוך שיעור [המקצוע].</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e3b">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e3b">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="part teachers">
+<p class="part-title"><b>חלק ב: אתם המורים</b><span>התנסויות 4-5</span></p>
+
+<!-- ===== 4 ===== -->
+<section class="exp" id="e4" aria-labelledby="h-e4">
+  <div class="exp-head"><span class="num" aria-hidden="true">4</span><h2 id="h-e4">מדרגות עזר לתיאוריה</h2><span class="role">אתם המורים</span></div>
+  <p class="lead">בחרו תיאוריה, מושג או פרק שאתם מלמדים בשבועות הקרובים, ושהתלמידים מתקשים בו. העלו את חומר המקור, למשל פרק מהספר או סיכום שלכם, למחברת ג'מיני, לשעבר נוטבוק אל-אם, וצרו ממנו מדרגת עזר אחת: סקירה קולית (פודקאסט), סרטון הסבר, אינפוגרפיקה או מצגת. המטרה היא לא להחליף את החומר, אלא לעזור לתלמיד להתמודד איתו אחר כך.</p>
+  <div class="card good">
+    <h3 class="p-title">יוצרים מדרגת עזר במחברת ג'מיני</h3>
+    <p class="explain">צרו מחברת חדשה והעלו את חומר המקור. בסקירה הקולית אפשר לכתוב למחברת מה להדגיש. המחברת בונה רק מהחומר שהעליתם.</p>
+    <label class="sr-only" for="p-e4">הנחיה לסקירה הקולית</label>
+    <textarea class="prompt" id="p-e4">הסבירי את החומר לתלמידי כיתה י"א שמתקשים בו. הסבירי כל מושג בעזרת דוגמה מחיי היום-יום של בני נוער. אל תפתרי שאלות תרגול. סיימי בשלוש שאלות ששולחות את המאזין בחזרה לחומר.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e4">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e4">חזרה לנוסח המקורי</button>
+      <a class="btn ghost" href="https://notebooklm.google.com/" target="_blank" rel="noopener">פתיחת מחברת ג'מיני<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+    </div>
+  </div>
+
+  <div class="card good" style="margin-top:1.2rem">
+    <h3 class="p-title">4ב - הצעד שחוזר לחומר</h3>
+    <p class="explain">מדרגת העזר מוכנה. עכשיו חשבו עם הבינה: איך התלמיד עובר ממנה אל החומר עצמו? למשל, שומעים את הפודקאסט, ואז מוצאים בפרק שלושה מקומות שהמגישים דיברו עליהם, ומיישמים את המושג על מקרה חדש.</p>
+    <label class="sr-only" for="p-e4s">הפרומפט לצעד שחוזר לחומר</label>
+    <textarea class="prompt" id="p-e4s">אני מורה ל[המקצוע], ומלמד/ת כיתה [שכבה ורמה]. התלמידים מתקשים ב[התיאוריה / המושג / הפרק].
+הכנתי להם מדרגת עזר: [פודקאסט / סרטון / אינפוגרפיקה / מצגת].
+אל תכיני לי מערך. עזרי לי לחשוב:
+1. הציעי 3 משימות קצרות שמחזירות את התלמיד מהמדרגה אל חומר המקור, כך שהוא יצטרך לקרוא, למצוא בו מידע, וליישם את המושג על מקרה.
+2. איך אדע שהתלמיד באמת הבין את התיאוריה, ולא הסתפק במדרגה?
+אם חסר לך מידע על הכיתה, שאלי אותי עד 3 שאלות לפני שאת עונה.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e4s">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e4s">חזרה לנוסח המקורי</button>
+    </div>
+    <div class="tip"><b>בדקו את המדרגה.</b> האם הפודקאסט או האינפוגרפיקה אמרו משהו שלא כתוב בחומר? טעו במושג? באינפוגרפיקה ובמצגת בדקו גם איך נראית העברית. מי שבודק את הבינה מתרגל חשיבה ביקורתית.</div>
+  </div>
+
+  <div class="card" style="margin-top:1.2rem">
+    <h3 class="p-title">כלי הקראה חינמי: גוגל טרנסלייט</h3>
+    <p class="explain">מקריא טקסט בעברית, בחינם. טוב לתלמיד שמתקשה בקריאה של טקסטים ארוכים.</p>
+    <ol class="qs">
+      <li>פתחו את גוגל טרנסלייט, ובחרו את שפת הטקסט בצד שמימין.</li>
+      <li>הדביקו את הטקסט.</li>
+      <li>לחצו על סמל הרמקול שמתחת לטקסט: "האזנה לטקסט המקור".</li>
+      <li>בהגדרות של האתר אפשר לבחור מהירות: רגילה, איטית, או איטית יותר.</li>
+    </ol>
+    <div class="row">
+      <a class="btn ghost" href="https://translate.google.com/" target="_blank" rel="noopener">פתיחת גוגל טרנסלייט<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+    </div>
+    <p class="explain" style="margin-top:.6rem">ובטלפון אנדרואיד: בכרום יש "האזנה לדף", שמקריאה דפי אינטרנט גם בעברית.</p>
+  </div>
+
+  <h4 class="qh">שאלות לחשוב עליהן</h4>
+  <ul class="qs">
+    <li>המדרגה מחזירה את התלמיד לחומר, או מחליפה אותו?</li>
+    <li>לאיזה תלמיד מתאימה איזו מדרגה: פודקאסט, סרטון, אינפוגרפיקה או הקראה?</li>
+  </ul>
+
+  <h4 class="qh">בנק רעיונות: עוד דרכים שבהן התלמידים חושבים עם הבינה</h4>
+  <p class="explain">העתיקו לשיחה, ובקשו מהבינה להתאים לנושא שלכם. גם הפרומפטים של התנסויות 1-3 מתאימים לשאלות ולמקרים אחרים.</p>
+  <div class="pair">
+    <div class="card">
+      <h3 class="p-title">מצא את הטעות</h3>
+      <p class="explain">התלמיד הופך לבודק. מתרגל חשיבה ביקורתית, ומרגיש מומחה. וגם החשש "הבינה טועה" הופך לתרגיל.</p>
+      <label class="sr-only" for="p-e4a">הפרומפט מצא את הטעות</label>
+      <textarea class="prompt" id="p-e4a">עני על השאלות על המקרה הזה עם טעות אחת מכוונת - במושג, ביישום שלו על המקרה, או בנימוק - ואל תגלי לי איפה. אני אנסה למצוא אותה, ולהסביר למה זו טעות.
+[הדבקת המקרה והשאלות]</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-e4a">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-e4a">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="p-title">מקרה משלי</h3>
+      <p class="explain">הבינה מכירה את התלמיד קודם, ורק אז כותבת לו מקרה מהעולם שלו, שעליו מיישמים את התיאוריה. שאלות שנכתבו "עליו" מגבירות את הרצון לענות.</p>
+      <label class="sr-only" for="p-e4b">הפרומפט מקרה משלי</label>
+      <textarea class="prompt" id="p-e4b">אני תלמיד/ה בכיתה [שכבה], ולומד/ת [המקצוע]. לפני שנתחיל, שאלי אותי 3 שאלות קצרות, אחת בכל פעם, על דברים שאני אוהב/ת. אל תשאלי פרטים מזהים, כמו שם מלא, כתובת או שם בית הספר.
+אחר כך כתבי לי מקרה קצר שמתרחש בעולם שלי, ושאפשר לנתח אותו בעזרת [המושג או התיאוריה].
+בסוף המקרה, כתבי 3 שאלות יישום, ואל תעני עליהן.</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-e4b">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-e4b">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="p-title">משוב שמחזיר את החשיבה לתלמיד</h3>
+      <p class="explain">לבדיקת מבחנים ועבודות: הבינה לא מתקנת, היא שואלת. בלי שמות ובלי פרטים מזהים, גם לא בצילום. וקראו כל משוב לפני שהוא מגיע לתלמיד.</p>
+      <label class="sr-only" for="p-e4c">הפרומפט למשוב שמחזיר את החשיבה</label>
+      <textarea class="prompt" id="p-e4c">אני מורה ל[המקצוע]. הנה שאלה, המחוון שלי, ותשובה של תלמיד, בלי שם ובלי פרטים מזהים.
+אל תתקני את התשובה, ואל תכתבי אותה מחדש. לכל קריטריון במחוון, כתבי לתלמיד משפט אחד על מה שכבר טוב, ושאלה אחת שתעזור לו למצוא לבד מה לשפר. בסוף, תני לו משימת שכתוב אחת בלבד.
+
+השאלה: [השאלה]
+המחוון: [המחוון]
+התשובה של התלמיד: [התשובה]</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-e4c">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-e4c">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="p-title">משחק מושגים</h3>
+      <p class="explain">בג'מיני, הפעילו את "קנבס" בשורת הכתיבה. המושגים וההגדרות מגיעים מכם. את המקרים הבינה כותבת, ולכן שחקו פעם אחת בעצמכם לפני שהתלמידים משחקים.</p>
+      <label class="sr-only" for="p-e4d">הפרומפט למשחק מושגים</label>
+      <textarea class="prompt" id="p-e4d">בני משחק קצר לתרגול מושגים, לתלמידי כיתה [שכבה]. השתמשי רק במושגים ובהגדרות שברשימה שלי, ואל תוסיפי מושגים משלך.
+בכל שלב התלמיד רואה מקרה קצר, ובוחר את המושג שמתאים לו מתוך ארבע אפשרויות. אחרי טעות, תני רמז מתוך המקרה, ולא את התשובה.
+הממשק בעברית, מימין לשמאל.
+המושגים וההגדרות: [הרשימה של היחידה]</textarea>
+      <div class="row">
+        <button class="btn" type="button" data-copy="p-e4d">העתקה</button>
+        <button class="btn ghost" type="button" data-reset="p-e4d">חזרה לנוסח המקורי</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="exp" id="e5" aria-labelledby="h-e5">
+  <div class="exp-head"><span class="num" aria-hidden="true">5</span><h2 id="h-e5">ועכשיו המיומנויות</h2><span class="role">אתם המורים</span></div>
+  <p class="lead">כשאתם מתכננים שיעור, אתם בכלל חושבים על מיומנויות? פתחו שיחה חדשה עם הבינה.</p>
+  <div class="tip"><b>לפני השאלה הראשונה:</b> תארו לבינה, בשתי שורות, שיעור שאתם מלמדים בשבועיים הקרובים: שכבה, נושא, ומה התלמידים עושים בו.</div>
+  <div class="card good">
+    <h3 class="p-title">המיומנויות בשיעור - שאלה אחת בכל פעם</h3>
+    <p class="explain">אל תשפכו על הבינה את כל השאלות בבת אחת. פתחו בהקשר ובשאלה הראשונה, קראו את התשובה, הגיבו, ורק אז המשיכו לשאלה הבאה. הוסיפו גם שאלות משלכם.</p>
+    <h4 class="qh">פתיחה: ההקשר והשאלה הראשונה</h4>
+    <p class="explain">בית הספר עובד עם מסמך המיומנויות הלאומי "דמות הבוגרת והבוגר". הורידו אותו והעלו לשיחה, או הדביקו את כרטיס המיומנויות שלמטה.</p>
+    <div class="dl">
+      <p><b>מיומנויות דמות הבוגרת והבוגר 2020-2030</b><br><span class="explain">משרד החינוך &middot; 22 עמודים</span></p>
+      <a class="btn" href="dmut-haboger-skills-2030.pdf" download="מיומנויות דמות הבוגרת והבוגר 2020-2030.pdf">הורדת המסמך<span class="sr-only"> - קובץ פי-די-אף</span></a>
+    </div>
+    <label class="sr-only" for="p-e5">פתיחה: ההקשר והשאלה הראשונה</label>
+    <textarea class="prompt" id="p-e5">עכשיו נעבור למיומנויות. אלה המיומנויות שבית הספר שלנו מקדם השנה:
+[כאן הדביקו את כרטיס המיומנויות, או העלו את מסמך דמות הבוגרת והבוגר]
+
+וזה השיעור שאני מתכנן/ת:
+[תכנית השיעור או הנושא]
+
+נתחיל בשאלה אחת: אילו מיומנויות כבר באות לידי ביטוי בשיעור הזה, ואילו לא?</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e5">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e5">חזרה לנוסח המקורי</button>
+    </div>
+    <h4 class="qh">שאלה 2</h4>
+    <label class="sr-only" for="p-e5b">שאלה 2</label>
+    <textarea class="prompt" id="p-e5b">בחרי מיומנות אחת או שתיים שהכי מתאימות לשיעור, והציעי איך לקדם אותן בפועל בתוך הפעילות, בלי להוסיף לשיעור עוד זמן.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e5b">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e5b">חזרה לנוסח המקורי</button>
+    </div>
+    <h4 class="qh">שאלה 3</h4>
+    <label class="sr-only" for="p-e5c">שאלה 3</label>
+    <textarea class="prompt" id="p-e5c">איך אוכל לדבר עם התלמידים על המיומנות הזו בהקשר של החומר, כך שיבינו מה הם מתרגלים ולמה זה חשוב להם?</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e5c">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e5c">חזרה לנוסח המקורי</button>
+    </div>
+    <h4 class="qh">שאלה 4</h4>
+    <label class="sr-only" for="p-e5d">שאלה 4</label>
+    <textarea class="prompt" id="p-e5d">איך הדרך שבה התלמידים ישתמשו בבינה בשיעור הזה מקדמת את המיומנות, או פוגעת בה?</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e5d">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e5d">חזרה לנוסח המקורי</button>
+    </div>
+    <h4 class="qh">שאלה 5</h4>
+    <label class="sr-only" for="p-e5e">שאלה 5</label>
+    <textarea class="prompt" id="p-e5e">איך אדע שהמיומנות באמת התפתחה ותורגלה, ולא רק שהתלמידים הגיעו לתשובה הנכונה? הציעי כרטיס יציאה של 3 שאלות קצרות.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-e5e">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-e5e">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="p-title">כרטיס המיומנויות</h3>
+    <p class="explain">ההגדרות הרשמיות של שבע המיומנויות הקוגניטיביות, מצוטטות מהמסמך שלמעלה. הדביקו אותן, או העלו את המסמך המלא (הכפתור למעלה).</p>
+    <label class="sr-only" for="p-skills">כרטיס המיומנויות</label>
+    <textarea class="prompt" id="p-skills">אלה המיומנויות הקוגניטיביות מתוך מסמך המדיניות של משרד החינוך, "מיומנויות דמות הבוגרת והבוגר 2020-2030", שבית הספר שלנו עובד איתו:
+1. אוריינות לשונית: היכולת להשתמש בשפה דבורה וכתובה למגוון מטרות חברתיות, לימודיות ואישיות. היא כוללת את היכולת להבין ולהעריך טקסטים דבורים וכתובים ולהתמצא בהם, לבטא מחשבות ורגשות, לנסח רעיונות ודעות ולהגן עליהם, להציג מידע בצורה בהירה ולכידה ולנהל תקשורת איכותית עם אחרים. כל זאת בהתאמה לנסיבות ולקהל היעד ומתוך ידיעה של הלשון, היכרות עם אוצרותיה ובזיקה למטען התרבותי והחברתי שהיא נושאת.
+2. אוריינות מתמטית: היכולת לייצג מצבים ותופעות בשפה מתמטית, וליישם ידע, מיומנויות ואסטרטגיות חשיבה מתמטיים (אודות נתונים, כמויות, גיאומטריה, תבניות) למגוון צרכים בהקשרים לימודיים וחוץ לימודיים.
+3. אוריינות מדעית: היכולת לעשות שימוש בידע, מושגים ורעיונות מדעיים על מנת לתאר ולהסביר תופעות, לזהות שאלות לחקירה מדעית, להסיק מסקנות מבוססות ראיות ולהשתמש בנתונים אובייקטיביים וידע מדעי בהיבטים לימודיים חברתיים ואישיים, מתוך הבנת הרלוונטיות והנחיצות של המדע לחיי היום. יכולת זו מובילה לגיבוש זהות מדעית ומאפשרת אקטיביות בחתירה לצדק חברתי וסביבתי.
+4. חשיבה ביקורתית: היכולת לבחון ולהעריך מידע, דעות או רעיונות באופן מושכל, לגבש דעה או עמדה באופן עצמאי, לבחור בין חלופות ולקבל החלטות מנומקות.
+5. חשיבה יצירתית: היכולת לחשוב על נושאים מוכרים בדרכים חדשות, להציע הסברים או פתרונות חלופיים, לייצר הקשרים חדשים בין תחומי ידע שונים, ולהפיק תוצרים מקוריים, רלוונטיים ובעלי ערך.
+6. אוריינות דיגיטלית: היכולת להשתמש בטכנולוגיות מידע ותקשורת למגוון צרכים ומטרות אישיות, קבוצתיות וחברתיות לימודיות ובחיי היום-יום, באופן הולם, יעיל ואחראי ולהסתגל במהירות לשינויים ולהתפתחויות טכנולוגיים.
+7. אוריינות מידע: היכולת להגדיר את המידע הנדרש, לאתרו, לארגנו להעריכו ולהציג אותו בצורה מושכלת.</textarea>
+    <div class="row">
+      <button class="btn" type="button" data-copy="p-skills">העתקה</button>
+      <button class="btn ghost" type="button" data-reset="p-skills">חזרה לנוסח המקורי</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== next ===== -->
+<section class="exp" id="next" aria-labelledby="h-next">
+  <div class="exp-head"><h2 id="h-next">לקראת המפגש הבא</h2></div>
+  <p class="lead">קחו את התובנות של היום לכיתה, ונסו משהו. אפשר בכל אחת מהדרכים:</p>
+  <div class="paths">
+    <div><b>התלמידים לומדים עם הבינה</b>תנו להם את הבינה ככלי ללמוד איתו: המורה הפרטית, האסטרטגיה בשלבים, ועשיתי לבד והבינה בודקת.</div>
+    <div><b>אתם מתכננים עם הבינה</b>בנו מדרגות עזר לתיאוריה, שפונות ללומדים מגוונים ומחזירות אותם לחומר עצמו.</div>
+    <div><b>אתם מתכננים בעין של מיומנויות</b>בחרו מיומנות, ותכננו איך היא תתורגל בשיעור ואיך תדעו שתורגלה.</div>
+  </div>
+  <p class="big">לא משנה איזו. העיקר שתיישמו משהו, ותבואו עם רשמים ועדויות.</p>
+  <p class="lead">רעיון מהצוותים הקודמים: קחו חמישה תלמידים, ונסו איתם. לא צריך כיתה שלמה.</p>
+  <p class="explain" style="margin-top:.4rem">עדויות יכולות להיות: כרטיסי "מה למדתי" של התלמידים, עבודות תלמידים בלי שמות, דיווח של תלמיד על מה שהוא יודע לעשות עכשיו לבד, או משפט על מה שהפתיע אתכם.</p>
+  <p class="lead">נתראה במפגש השני, ב-16.3.2027.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="accessibility-statement" id="a11y">
+    <h2>הצהרת נגישות</h2>
+    <p>אתר זה נבנה לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ותקן ישראלי ת"י 5568 ברמה
+<span lang="en" dir="ltr">AA</span>.
+האתר כולל ניווט מלא במקלדת, קישור לדילוג לתוכן, מבנה כותרות תקין, תוויות לכל שדה, ניגודיות צבעים מספקת ותמיכה בהעדפת תנועה מופחתת.</p>
+    <p>האתר מפנה לכלי בינה מלאכותית חיצוניים. נגישותם באחריות מפעיליהם.</p>
+    <p>אם נתקלתם בבעיית נגישות באתר, נשמח לסייע.</p>
+    <p><strong>רכז נגישות:</strong> תום הגלעדי<br><strong>אימייל:</strong>
+<a href="mailto:tomhagiladi@gmail.com" lang="en" dir="ltr">tomhagiladi@gmail.com</a></p>
+    <p>ההצהרה עודכנה לאחרונה: 14 בדצמבר 2026.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<span id="lbl-copied" hidden>הועתק</span>
+<span id="lbl-reset" hidden>הוחזר הנוסח המקורי</span>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'), tt=null;
+  function say(id){
+    toast.textContent=document.getElementById(id).textContent;
+    toast.classList.add('show'); clearTimeout(tt);
+    tt=setTimeout(function(){toast.classList.remove('show');},1600);
+  }
+  function grow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
+  var areas=[].slice.call(document.querySelectorAll('textarea.prompt'));
+  function growAll(){ areas.forEach(grow); }
+  areas.forEach(function(t){ t.addEventListener('input',function(){grow(t);}); });
+  growAll();
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(growAll); }
+  addEventListener('resize', growAll);
+
+  function fallback(text){
+    try{
+      var ta=document.createElement('textarea'); ta.value=text;
+      ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('[data-copy]'), r=e.target.closest('[data-reset]');
+    if(c){
+      var v=document.getElementById(c.getAttribute('data-copy')).value;
+      try{ navigator.clipboard.writeText(v).then(function(){say('lbl-copied');},function(){fallback(v);say('lbl-copied');}); }
+      catch(err){ fallback(v); say('lbl-copied'); }
+    }
+    if(r){
+      var t=document.getElementById(r.getAttribute('data-reset'));
+      t.value=t.defaultValue; grow(t); say('lbl-reset');
+    }
+  });
+
+  // wrap every table so it scrolls sideways on a narrow screen instead of breaking the layout
+  document.querySelectorAll('table').forEach(function(table){
+    var w=document.createElement('div');
+    w.className='table-scroll-wrapper'; w.setAttribute('tabindex','0');
+    w.setAttribute('role','region'); w.setAttribute('aria-label','טבלה, אפשר לגלול לרוחב');
+    table.parentNode.insertBefore(w,table); w.appendChild(table);
+  });
+
+  // highlight the section in view in the top navigation
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href')==='#'+en.target.id ? 'true':'false'); });
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('section.exp').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
